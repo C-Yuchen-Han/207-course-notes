@@ -119,10 +119,9 @@ public class NumberTriangle {
       else if (step == 'r'){
         curr = curr.right;
       }
-      return curr.getRoot();
     }
 
-    return 0;
+    return curr.getRoot();
   }
 
   /**
@@ -183,6 +182,7 @@ public class NumberTriangle {
     // TODO: define any variables that you want to use to keep track of things
     //       between iterations of the loop below (for example, the row of
     //       NumberTriangle objects that you built on the previous iteration).
+    NumberTriangle[] prevRow = null;
 
     // We need to return the top of the NumberTriangle, so here is a variable for it.
     NumberTriangle top = null;
@@ -192,7 +192,6 @@ public class NumberTriangle {
 
       // Remove this line when you are done; it is here so that the starter code
       // prints the contents of the file when you run it.
-      System.out.println(line);
 
       // TODO: process the line. Splitting it on spaces gives you the numbers in
       //       this row; make a NumberTriangle for each one, then wire this row up
@@ -200,6 +199,24 @@ public class NumberTriangle {
       //       right child of one node is the left child of the next node over.
 
       // read the next line
+      String[] parts = line.trim().split("\\s+"); // or line.trim().split(" ");, get ["", ""]
+      NumberTriangle[] currRow = new NumberTriangle[parts.length];
+
+      for (int i = 0; i < parts.length; i++){
+        currRow[i] = new NumberTriangle(Integer.parseInt(parts[i]));
+      }
+
+      if (top == null) {
+        top = currRow[0];
+      }
+
+      if (prevRow != null) {
+        for (int j = 0; j < prevRow.length; j++){
+          prevRow[j].setLeft(currRow[j]);
+          prevRow[j].setRight(currRow[j + 1]);
+        }
+      }
+      prevRow = currRow;
       line = br.readLine();
     }
     br.close();
