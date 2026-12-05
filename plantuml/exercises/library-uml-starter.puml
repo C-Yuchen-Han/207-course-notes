@@ -29,17 +29,77 @@ abstract class Item {
 
 ' TODO: add boxes for Book and DVD. What differs between them — a whole class,
 '       or just the value of a loan-period field?
+class Book {
+  - loanPeriodDays : int = 21
+  + getLoanPeriodDays() : int
+  + isOnLoan() : boolean
+  + borrow(member : Member) : void
+  + returnItem() : void
+}
 
+class DVD {
+  - loanPeriodDays : int = 7
+  + getLoanPeriodDays() : int
+  + isOnLoan() : boolean
+  + borrow(member : Member) : void
+  + returnItem() : void
+}
 ' TODO: reference-only items cannot be borrowed at all. Decide how to say that
 '       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
 '       only some items realize?
+class ReferenceItem {
+}
 
+interface Borrowable {
+  + getLoanPeriodDays() : int
+  + isOnLoan() : boolean
+  + borrow(member : Member) : void
+  + returnItem() : void
+}
 ' TODO: add Member and Librarian. What do they have in common? Add the common
 '       supertype if you think one is warranted.
+abstract class LibraryUser {
+  - userId : String
+  - name : String
+  + getUserId() : String
+  + getName() : String
+  + login(id : String) : boolean
+}
 
+class Member {
+  - memberNumber : String
+  - lateFee : double
+  + getMemberNumber() : String
+  + getLateFee() : double
+  + clearLateFee() : void
+  + placeHold(item : Borrowable) : Hold
+}
+
+class Librarian {
+  - employeeId : String
+  + addItem(item : Item) : void
+  + waiveLateFee(member : Member) : void
+}
 ' TODO: add whatever represents a hold, and connect it to the classes that need
 '       to know about it.
+class Hold {
+  - placedDate : LocalDate
+  - member : Member
+  - item : Borrowable
+  + getPlacedDate() : LocalDate
+  + getMember() : Member
+  + getItem() : Borrowable
+}
 
 ' TODO: add the arrows between all of your types.
+Item <|-- Book
+Item <|-- DVD
+Item <|-- ReferenceItem
+
+LibraryUser <|-- Member
+LibraryUser <|-- Librarian
+
+Borrowable <|.. Book
+Borrowable <|.. DVD
 
 @enduml
